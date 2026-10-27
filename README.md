@@ -47,5 +47,19 @@ todo.js      W6 基线
 
 ## 分支与提交
 
-- 功能分支：`feature/v2-data-driven`（W7）、`feature/v2-event-delegation`（W8），完成后合并回 `main`
-- 提交历史：基线 → 数据驱动重构 → 筛选 → 持久化 → 容错修复 → id 修复 → 事件委托重构 + 编辑分支
+- 功能分支：`feature/v2-data-driven`（W7）、`feature/v2-event-delegation`（W8）、`feature/v3-typescript`（W9），完成后合并回 `main`
+- 提交历史：基线 → 数据驱动重构 → 筛选 → 持久化 → 容错修复 → id 修复 → 事件委托重构 + 编辑分支 → TS 重构 + 单测
+
+## V3.0（W9）：TypeScript 重构 + 单元测试
+
+`v3-ts/` 是对上面 `app.js` 的重构版本，三层拆分、`strict` 模式、全项目无 `any`：
+
+```
+v3-ts/src/todo.ts       纯数据层：interface Todo、增删改查、parseId（dataset.id 转型）、parseTodos（脏数据过滤）
+v3-ts/src/storage.ts    持久化层：loadTodos / saveTodos，存储对象参数注入
+v3-ts/src/main.ts       DOM 层：事件委托 + 渲染，不含业务规则
+v3-ts/tests/            14 条手写单测 + 11 条修补用例，npm run test 全绿
+```
+
+运行：`cd v3-ts && npm install && npm run test && npm run typecheck && npm run build`，然后打开 `v3-ts/index.html`。
+
