@@ -91,6 +91,6 @@ v5-react/review/               模板给的「假 React」靶子代码原样保�
 ```
 
 - 数据向下传、事件向上传；所有 state 更新都是 `setTodos((prev) => 纯函数(prev))`
-- `grep -rn "document\|innerHTML" src/components/` 零命中（挂载点除外）
+- 自查：`grep -rn "document.\|innerHTML" src/components/` 零命中（挂载点除外）
 - 双轨验证：`npm run test` 25 passed + 浏览器里逐项比对页面 li / `window.__todos()` / localStorage
 - 运行：`cd v5-react && npm install && npm run dev`
