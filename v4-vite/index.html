@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo 列表 V4.0 · Vite 工程</title>
+  </head>
+  <body>
+    <div class="todo-app">
+      <h1>Todo 列表 <small>V4.0 Vite 工程 · ESLint + Prettier + strict</small></h1>
+      <div class="input-row">
+        <input id="todo-input" type="text" placeholder="输入待办事项，回车或点击添加" />
+        <button id="add-btn">添加</button>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="active">未完成</button>
+        <button class="filter-btn" data-filter="done">已完成</button>
+        <button id="clear-done-btn">清除已完成</button>
+      </div>
+      <ul id="todo-list"></ul>
+      <p class="empty-tip" id="empty-tip">暂无待办事项</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
