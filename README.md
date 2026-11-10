@@ -47,8 +47,8 @@ todo.js      W6 基线
 
 ## 分支与提交
 
-- 功能分支：`feature/v2-data-driven`（W7）、`feature/v2-event-delegation`（W8）、`feature/v3-typescript`（W9）、`feature/v4-vite`（W10），完成后合并回 `main`
-- 提交历史：基线 → 数据驱动重构 → 筛选 → 持久化 → 容错修复 → id 修复 → 事件委托重构 + 编辑分支 → TS 重构 + 单测 → Vite 工程化 + ESLint
+- 功能分支：`feature/v2-data-driven`（W7）、`feature/v2-event-delegation`（W8）、`feature/v3-typescript`（W9）、`feature/v4-vite`（W10）、`feature/v5-react`（W11），完成后合并回 `main`
+- 提交历史：基线 → 数据驱动重构 → 筛选 → 持久化 → 容错修复 → id 修复 → 事件委托重构 + 编辑分支 → TS 重构 + 单测 → Vite 工程化 + ESLint → React 组件化 + 双轨验证
 
 ## V3.0（W9）：TypeScript 重构 + 单元测试
 
@@ -79,3 +79,18 @@ v4-vite/.eslintrc.cjs     complexity:10 / max-depth:3 / no-explicit-any:error
 - 复杂度实测：委托回调 9 → 拆成 `resolveClickTarget` 5 + `handleListClick` 4；`render` 6 → 1
 - 运行：`cd v4-vite && npm install && npm run build && npm run preview`
 
+
+## V5.0（W11）：React 组件化
+
+`v5-react/` 把 W10 的原生 DOM 版重构成 React，数据层（`src/todo.ts` / `src/storage.ts`）与 25 条单测原样复用：
+
+```
+v5-react/src/main.tsx          唯一一处 getElementById：React 挂载点
+v5-react/src/components/       TodoApp（持有 state）/ TodoForm / TodoList / TodoItem
+v5-react/review/               模板给的「假 React」靶子代码原样保存 + AI 修复版（不参与构建）
+```
+
+- 数据向下传、事件向上传；所有 state 更新都是 `setTodos((prev) => 纯函数(prev))`
+- `grep -rn "document\|innerHTML" src/components/` 零命中（挂载点除外）
+- 双轨验证：`npm run test` 25 passed + 浏览器里逐项比对页面 li / `window.__todos()` / localStorage
+- 运行：`cd v5-react && npm install && npm run dev`
