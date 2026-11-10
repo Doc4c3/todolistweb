@@ -47,8 +47,8 @@ todo.js      W6 基线
 
 ## 分支与提交
 
-- 功能分支：`feature/v2-data-driven`（W7）、`feature/v2-event-delegation`（W8）、`feature/v3-typescript`（W9），完成后合并回 `main`
-- 提交历史：基线 → 数据驱动重构 → 筛选 → 持久化 → 容错修复 → id 修复 → 事件委托重构 + 编辑分支 → TS 重构 + 单测
+- 功能分支：`feature/v2-data-driven`（W7）、`feature/v2-event-delegation`（W8）、`feature/v3-typescript`（W9）、`feature/v4-vite`（W10），完成后合并回 `main`
+- 提交历史：基线 → 数据驱动重构 → 筛选 → 持久化 → 容错修复 → id 修复 → 事件委托重构 + 编辑分支 → TS 重构 + 单测 → Vite 工程化 + ESLint
 
 ## V3.0（W9）：TypeScript 重构 + 单元测试
 
@@ -62,4 +62,20 @@ v3-ts/tests/            14 条手写单测 + 11 条修补用例，npm run test �
 ```
 
 运行：`cd v3-ts && npm install && npm run test && npm run typecheck && npm run build`，然后打开 `v3-ts/index.html`。
+
+## V4.0（W10）：迁入 Vite + ESLint/Prettier + strict
+
+`v4-vite/` 是 V3.0 的工程化版本，同一份业务代码搬进真正的 Vite 工程：
+
+```
+v4-vite/index.html        Vite 入口（<script type="module" src="/src/main.ts">）
+v4-vite/src/style.css     样式从 index.html 内联搬出来，由 main.ts import 交给 Vite 打包
+v4-vite/vite.config.ts    build.outDir + vitest 的 test.include 合成一份配置
+v4-vite/.eslintrc.cjs     complexity:10 / max-depth:3 / no-explicit-any:error
+```
+
+- `npm run build` = `tsc --noEmit && vite build`，`npm run test` = `vitest run`
+- `npx eslint src --ext .ts`：0 error / 0 warning（ESLint 8 不认 `.ts`，必须带 `--ext .ts`）
+- 复杂度实测：委托回调 9 → 拆成 `resolveClickTarget` 5 + `handleListClick` 4；`render` 6 → 1
+- 运行：`cd v4-vite && npm install && npm run build && npm run preview`
 
