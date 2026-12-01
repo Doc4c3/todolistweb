@@ -94,3 +94,21 @@ v5-react/review/               模板给的「假 React」靶子代码原样保�
 - 自查：`grep -rn "document.\|innerHTML" src/components/` 零命中（挂载点除外）
 - 双轨验证：`npm run test` 25 passed + 浏览器里逐项比对页面 li / `window.__todos()` / localStorage
 - 运行：`cd v5-react && npm install && npm run dev`
+
+
+## V6.0 RC（W13）：React Router 多页工程化
+
+`v6-router/` 在 V5.1（Context 主题 + localStorage 持久化）之上只做路由升级，业务组件未重写：
+
+```
+v6-router/src/App.tsx            BrowserRouter + 三条路由（/ 、/todos 、*）
+v6-router/src/pages/             HomePage / TodoPage（原样挂 TodoApp）/ NotFoundPage
+v6-router/src/components/SiteNav.tsx   NavLink 站内导航 + 全局主题按钮
+v6-router/src/routes.ts          路径常量：/ 与 /todos 只在这里定义一次
+```
+
+- 主题留在 `main.tsx` 的 `<ThemeProvider>`（在 `<BrowserRouter>` 之外），切路由只替换 `<Routes>` 子树，theme 不会重置
+- 数据跨页靠 `useState(loadTodos)` 惰性初始化：TodoPage 重新挂载时重读 localStorage，不是内存态复用
+- 未知路径由 `<Route path="*">` 兜底，`vite preview` 对任意路径都返回 200 + index.html（SPA fallback）
+- 验证：`npx tsc --noEmit` 0 错、`npm run build` 成功、`npm run lint` 0 problem、`npm test` 25 passed
+- 运行：`cd v6-router && npm install && npm run build && npm run preview`
